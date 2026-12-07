@@ -344,8 +344,8 @@ class TriangularLinearShapeNN2D(nn.Module):
             dN_dxi = torch.tensor([[1., 0., -1.],
                                    [0., 1., -1.]], device=self.device, dtype=self.dtype)  # [2,3]
 
-            # Derivatives in physical coords: dN_dx = J^-1 * dN_dxi
-            dN_dx = torch.einsum("mij,jk->mik", Jinv, dN_dxi)  # [M,2,3]
+            # Derivatives in physical coords: dN_dx = J^-T * dN_dxi
+            dN_dx = torch.einsum("mji,jk->mik", Jinv, dN_dxi)  # [M,2,3]
 
             # u_nodes: [M,3,2], dN_dx: [M, 2, 3]
             # grad_u: [M,2,2]  (rows=u components, cols=∂/∂x,∂/∂y)
